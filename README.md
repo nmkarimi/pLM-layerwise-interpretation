@@ -86,19 +86,33 @@ These visualizations effectively illustrate how the internal network topology an
 
 ## 📂 Repository Structure
 
-- **`rcsb/`**
-  - `get data from RCSB.py`: Retrieves protein sequence pairs from the RCSB PDB database using `SequenceQuery` and submits structural alignment jobs via the Smith-Waterman 3D service.
-  - `filter after get data from RCSB.py`: Filters duplicates and prepares the twilight-zone dataset (1,133 pairs split into 900 training and 233 testing pairs).
-  - `README.md`: Complete protocol and documentation for the RCSB dataset.
-
-- **`homstrad/`**
-  - Contains preprocessing scripts (`generate_homstrad.py`, `Download_PDB.py`, `RMSDTMSCORE.py`, `TrainTest.py`), helper scripts, and `TMalign.cpp` for benchmark generation.
-  - `README.md`: Step-by-step pipeline execution for the HOMSTRAD dataset.
-
-- **`models/`**
-  - `extract embeding.py`: Extracts layer-wise representations across protein language models (evaluated on ESM-2, ProtT5, ProstT5, and ProtBERT).
-  - `extract semantic color.py`: Groups representations via Fuzzy C-Means, optimizes colors with NSGA-III, aligns sequences, and performs Bayesian optimization for threshold tuning (supports TM-score and RMSD).
-  - `README.md`: Instructions for running embeddings, color mapping, and optimization.
+```text
+pLM-layerwise-interpretation/
+│
+├── data/                                 # Datasets used in the study
+│   ├── homstrad/                         # HOMSTRAD benchmark raw & split files (.tar.gz, .xlsx)
+│   └── RCSB/                             # Filtered RCSB structural alignment dataset (.xlsx)
+│
+├── homstrad/                             # HOMSTRAD data processing pipeline
+│   ├── code_read_input.py                # Inspects parsed alignment structures (.malf)
+│   ├── generate_homstrad.py              # Parses .malf files into metadata tables
+│   ├── Download_PDB.py                   # Multi-threaded PDB coordinate retrieval
+│   ├── TMalign.cpp                       # C++ source code for TM-align
+│   ├── RMSDTMSCORE.py                    # TM-score and RMSD ground-truth calculation
+│   ├── TrainTest.py                      # Train/test splitting script
+│   └── README.md                         # HOMSTRAD pipeline workflow & execution guide
+│
+├── rcsb/                                 # RCSB PDB data extraction pipeline
+│   ├── get data from RCSB.py             # Sequence querying & Smith-Waterman 3D alignment
+│   ├── filter after get data from RCSB.py# Post-filtering (similarity > 70%, RMSD > 3 Å)
+│   └── README.md                         # RCSB API retrieval details & filtering criteria
+│
+├── model/                                # Core methodology & layer-wise analysis
+│   ├── extract embeding.py               # Layer-wise embedding extraction across pLMs
+│   ├── extract semantic color.py         # Semantic color mapping & Bayesian Optimization (TM/RMSD)
+│   └── README.md                         # Detailed guide for model evaluation & hyperparameter tuning
+│
+└── README.md                             # Project overview, benchmark results & visualizations
 
 
 
