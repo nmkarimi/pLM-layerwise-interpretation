@@ -14,13 +14,10 @@ This directory contains the preprocessing scripts for extracting, filtering, ali
    - Run `Download_PDB.py` to concurrently fetch the required `.pdb` files from the RCSB PDB database using multi-threading.
 
 4. **Compile TM-align:**
-   - Compile the TM-align source code locally using g++:
-```bash
-g++ -O3 -o TMalign TMalign.cpp
+   - Compile the TM-align source code locally using g++: `g++ -O3 -o TMalign TMalign.cpp`
 
-Calculate Structural Metrics:
+5. **Calculate Structural Metrics:**
+   - Run `RMSDTMSCORE.py` to perform structural alignments and calculate TM-score and RMSD metrics for protein pairs.
 
-Run RMSDTMSCORE.py to perform structural alignments and calculate TM-score and RMSD metrics for protein pairs.
-Train/Test Splitting:
-
-Run TrainTest.py to generate the final stratified train and test subsets for downstream model training and evaluation.
+6. **Train/Test Splitting:**
+   - Run `TrainTest.py` to generate the final train and test subsets for downstream model training and evaluation.
