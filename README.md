@@ -86,7 +86,7 @@ These visualizations effectively illustrate how the internal network topology an
 
 ## 📂 Repository Structure
 
-```text
+
 pLM-layerwise-interpretation/
 │
 ├── data/                                 # Datasets used in the study
