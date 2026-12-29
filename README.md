@@ -85,7 +85,6 @@ These visualizations effectively illustrate how the internal network topology an
 
 
 ## 📂 Repository Structure
-
 ```text
 pLM-layerwise-interpretation/
 │
@@ -114,13 +113,3 @@ pLM-layerwise-interpretation/
 │
 └── README.md                             # Project overview, benchmark results & visualizations
 
-
-```text
-
-
-
-## 📋 Citation
-
-If you use this code or findings in your research, please cite our paper:
-
-> [Add full citation details here once available]
