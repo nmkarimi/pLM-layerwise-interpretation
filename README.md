@@ -100,8 +100,6 @@ These visualizations effectively illustrate how the internal network topology an
   - `extract semantic color.py`: Groups representations via Fuzzy C-Means, optimizes colors with NSGA-III, aligns sequences, and performs Bayesian optimization for threshold tuning (supports TM-score and RMSD).
   - `README.md`: Instructions for running embeddings, color mapping, and optimization.
 
-- **`pipeline.png` and `layer_*.png`**  
-  Images illustrating the semantic coloring pipeline and the layer-wise network visualizations displayed above.
 
 
 
