@@ -1,17 +1,26 @@
-# HOMSTRAD Processing Pipeline
+# HOMSTRAD Data Processing Pipeline
 
-This directory contains the scripts required to extract, evaluate, and partition protein structural alignments from the HOMSTRAD database.
+This directory contains the preprocessing scripts for extracting, filtering, aligning, and splitting structural data from the HOMSTRAD database.
 
-## Workflow
+## Pipeline Workflow
 
-1. **`generate_homstrad.py`**
-   - Parses the HOMSTRAD `.malf` multiple alignment files and compiles initial sequence/structure pairs.
+1. **Inspect Inputs:**
+   - Optionally run `code_read_input.py` to inspect and verify the parsed alignment structures from `.malf` files.
 
-2. **`RMSDTMSCORE.py`**
-   - Computes structural metrics (TM-score and RMSD) for the extracted pairs using the `TMalign` tool located in the `tools/` directory.
+2. **Generate Metadata Table:**
+   - Run `generate_homstrad.py` to parse all `.malf` files from the HOMSTRAD dataset and build the initial metadata table.
 
-3. **`TrainTest.py`**
-   - Applies strict zero-leakage family-level splitting:
-     - Sequence identity threshold: $< 0.48$
-     - Structural similarity (TM-score): $> 0.75$
-   - Generates the non-overlapping `train_pairs.xlsx` and `test_pairs.xlsx` datasets.
+3. **Download PDB Structures:**
+   - Run `Download_PDB.py` to concurrently fetch the required `.pdb` files from the RCSB PDB database using multi-threading.
+
+4. **Compile TM-align:**
+   - Compile the TM-align source code locally using g++:
+```bash
+g++ -O3 -o TMalign TMalign.cpp
+
+Calculate Structural Metrics:
+
+Run RMSDTMSCORE.py to perform structural alignments and calculate TM-score and RMSD metrics for protein pairs.
+Train/Test Splitting:
+
+Run TrainTest.py to generate the final stratified train and test subsets for downstream model training and evaluation.
