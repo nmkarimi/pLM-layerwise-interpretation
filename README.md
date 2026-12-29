@@ -86,21 +86,23 @@ These visualizations effectively illustrate how the internal network topology an
 
 ## 📂 Repository Structure
 
-1. **`get_data_from_RCSB.py`**  
-   - Retrieves protein sequence pairs from the RCSB PDB database using `SequenceQuery` and submits structural alignment jobs via the `smith-waterman-3d` API to filter twilight-zone pairs.
+- **`rcsb/`**
+  - `get data from RCSB.py`: Retrieves protein sequence pairs from the RCSB PDB database using `SequenceQuery` and submits structural alignment jobs via the Smith-Waterman 3D service.
+  - `filter after get data from RCSB.py`: Filters duplicates and prepares the twilight-zone dataset (1,133 pairs split into 900 training and 233 testing pairs).
+  - `README.md`: Complete protocol and documentation for the RCSB dataset.
 
-2. **`filter_after_get_data_from_RCSB.py`**  
-   - Post-processes and cleans the retrieved dataset by removing duplicate and symmetric pairs (yielding the filtered dataset of $N=1,133$ pairs: 900 training and 233 test pairs).
+- **`homstrad/`**
+  - Contains preprocessing scripts (`generate_homstrad.py`, `Download_PDB.py`, `RMSDTMSCORE.py`, `TrainTest.py`), helper scripts, and `TMalign.cpp` for benchmark generation.
+  - `README.md`: Step-by-step pipeline execution for the HOMSTRAD dataset.
 
-3. **`extract_embedding.py`**  
-   - Extracts per-residue hidden state embeddings from the encoder-only **ProtT5** model (`Rostlab/prot_t5_xl_half_uniref50-enc`).
+- **`models/`**
+  - `extract embeding.py`: Extracts layer-wise representations across protein language models (evaluated on ESM-2, ProtT5, ProstT5, and ProtBERT).
+  - `extract semantic color.py`: Groups representations via Fuzzy C-Means, optimizes colors with NSGA-III, aligns sequences, and performs Bayesian optimization for threshold tuning (supports TM-score and RMSD).
+  - `README.md`: Instructions for running embeddings, color mapping, and optimization.
 
-4. **`extract_semantic_color.py`**  
-   - Implements the core semantic coloring pipeline:
-     - Maps per-residue embeddings into clusters using **Fuzzy C-Means**.
-     - Optimizes color palettes in the **CIELAB** color space using **NSGA-III**.
-     - Performs Smith-Waterman alignment on semantic colors with CIEDE2000 scoring.
-     - Optimizes color thresholds via **Bayesian Optimization** on the training set.
+- **`pipeline.png` and `layer_*.png`**  
+  Images illustrating the semantic coloring pipeline and the layer-wise network visualizations displayed above.
+
 
 
 
