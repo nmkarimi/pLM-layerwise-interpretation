@@ -6,16 +6,22 @@ This directory contains the core methodology implementation for sequence represe
 
 The methodology consists of two primary stages:
 
-1. `extract embeding.py` extracts per-residue representations from ProtT5.
+1. `extract embeding.py` extracts per-residue representations across transformer layers from pre-trained protein language models (pLMs).
 2. `extract semantic color.py` performs semantic color assignment and color-based sequence alignment.
 
 ## 1. Representation Extraction
 
-The embedding extraction script extracts residue-level representations from the ProtT5 protein language model. It prepares protein sequences for model input and saves the resulting representations for downstream analysis.
+The representation extraction script extracts residue-level representations across layers from pre-trained protein language models. While the default configuration is illustrated with ProtT5, the pipeline readily supports all four models evaluated in this study:
+- **ESM-2**
+- **ProtT5**
+- **ProstT5**
+- **ProtBERT**
+
+Users can configure the script to load any of these pLMs to generate layer-wise representations for downstream analysis.
 
 ## 2. Semantic Color Assignment and Alignment
 
-The semantic color script maps residue representations to colors and performs color-based sequence alignment. The resulting alignment scores can then be compared with structural similarity metrics.
+The semantic color script maps residue representations to perceptual colors and performs color-based sequence alignment. The resulting alignment scores are then evaluated against structural similarity metrics (e.g., TM-score, RMSD).
 
 ## Applicability
 
