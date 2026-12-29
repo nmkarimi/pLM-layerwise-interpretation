@@ -1,4 +1,4 @@
-# 5. Dataset
+# RCSB PDB Dataset
 
 In this study, protein entries were programmatically retrieved from the Protein Data Bank (PDB) via the RCSB REST API. Data retrieval was implemented in Python using the `rcsbsearchapi` library to ensure full reproducibility. For each reference protein sequence, the RCSB SequenceQuery service was used to identify similar polymer entities with a sequence identity cutoff of 0.7. The resulting polymer entity identifiers were then used to retrieve the corresponding sequences and chain metadata from the RCSB Data API:
 https://data.rcsb.org/rest/v1/core/polymer_entity/{entry_id}/{entity_id}
